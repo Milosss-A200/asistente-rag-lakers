@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from . import config, store
 from .chunk import chunk_document
 from .embed import MissingAPIKey, embed_documents, embed_query
-from .generate import ABSTAIN_LOW_SCORE, answer
+from .generate import ABSTAIN_LOW_SCORE, DEFAULT_PROMPT, MAX_PROMPT_CHARS, SYSTEM, answer
 
 app = FastAPI(
     title="RAG de jugadores",
@@ -37,6 +37,12 @@ class QueryIn(BaseModel):
     question: str = Field(..., examples=["¿En qué posición juega el capitán?"])
     top_k: int | None = Field(None, ge=1, le=10, description=f"Chunks a recuperar (por defecto {config.TOP_K})")
     source: str | None = Field(None, description="Opcional: buscar solo en este documento")
+    system_prompt: str | None = Field(
+        None,
+        max_length=MAX_PROMPT_CHARS,
+        description="Opcional: instrucciones extra para Gemini. Se añaden a las reglas fijas "
+        "(citar y abstenerse), no las reemplazan. Vacío = sin extras; omitido = las de por defecto.",
+    )
 
 
 class Citation(BaseModel):
@@ -74,6 +80,8 @@ def _google_error(exc: Exception) -> HTTPException:
             return HTTPException(503, "La GOOGLE_API_KEY no es válida.")
         if exc.code == 429:
             return HTTPException(503, "Se agotó la cuota de Google AI. Espera un minuto y vuelve a intentar.")
+        if exc.code == 503:
+            return HTTPException(503, "Gemini está saturado en este momento. Espera unos segundos y vuelve a preguntar.")
         return HTTPException(502, f"Error de Google AI: {exc.message or exc}")
     return HTTPException(500, str(exc))
 
@@ -176,10 +184,16 @@ def query(body: QueryIn):
 
     # Abstención 2: Gemini indica que los fragmentos no contienen la respuesta.
     try:
-        text, abstained = answer(question, hits)
+        text, abstained = answer(question, hits, body.system_prompt)
     except Exception as exc:  # noqa: BLE001
         raise _google_error(exc) from exc
     return QueryOut(answer=text, abstained=abstained, citations=citations, min_score=config.MIN_SCORE)
+
+
+@app.get("/prompt")
+def get_prompt():
+    """Reglas fijas del asistente y el prompt editable por defecto."""
+    return {"rules": SYSTEM, "default": DEFAULT_PROMPT, "max_chars": MAX_PROMPT_CHARS}
 
 
 @app.get("/sources")

@@ -51,7 +51,7 @@ rag-app/
 │   ├── chunk.py          lee .txt/.md/.pdf y los parte en chunks con solape
 │   ├── embed.py          cliente de Google AI para embeddings (lotes + reintentos ante error 429)
 │   ├── store.py          ChromaDB: guardar, buscar, listar y borrar documentos
-│   ├── generate.py       prompt para Gemini, citas y marca de abstención
+│   ├── generate.py       reglas fijas + prompt editable (temporada 2026-27), citas, abstención y reintentos ante 429/503
 │   └── main.py           FastAPI: /health, /ingest, /query, /sources
 ├── ui/
 │   └── streamlit_app.py  interfaz con dos pestañas: Preguntar y Documentos
@@ -71,7 +71,8 @@ rag-app/
 |---|---|
 | `GET /health` | Estado de la API, Chroma, la clave y los modelos, y número de chunks |
 | `POST /ingest` | Indexa archivos subidos (`files`) o rutas dentro de `data/` (`paths`, con `*` para todos) |
-| `POST /query` | Recibe `{"question": "...", "top_k": 4, "source": null}` y responde con citas |
+| `POST /query` | Recibe `{"question": "...", "top_k": 4, "source": null, "system_prompt": null}` y responde con citas |
+| `GET /prompt` | Devuelve las reglas fijas y el prompt editable por defecto (el que muestra Streamlit) |
 | `GET /sources` | Lista los documentos indexados y cuántos chunks tiene cada uno |
 | `DELETE /sources/{archivo}` | Borra un documento del índice sin reconstruir la colección |
 

@@ -26,6 +26,13 @@
 - [x] **Subido a GitHub** (ver abajo).
 - [x] PDF del corpus en `pdf/` (uno por documento y uno combinado).
 - [x] La caja de preguntas se bloquea mientras la IA responde, para que no se pierdan preguntas.
+- [x] **Prompt editable en Streamlit** (sugerencia del profesor, 2 de diciembre de 2026). Problema: al preguntar por puntos, la IA a veces daba datos de temporadas anteriores (p. ej. 2023-24) como si fueran actuales. El prompt por defecto fija la temporada 2026-27, obliga a decir de qué temporada es cada dato y a avisar si falta el de la actual. Se añade a las reglas fijas; no puede quitar las citas ni la abstención. El repo del profesor tiene un Streamlit en `Chatbot/app.py`, pero sin prompt de sistema que reutilizar.
+- [x] Reintentos automáticos cuando Gemini responde 429 (cuota) o 503 (saturado), con un mensaje claro si persiste.
+
+## Pendiente del prompt
+
+- [ ] Comparar con Gemini real las respuestas con y sin el prompt. El 2 de diciembre no se pudo: la cuota gratuita de Gemini se agotó durante las pruebas. Preguntas sugeridas: "¿Cuántos puntos promedia Austin Reaves?" y "¿Cuántos puntos promedia Luka Dončić esta temporada?".
+- [ ] Agregar al corpus estadísticas de la temporada 2026-27. El prompt evita que se mezclen temporadas, pero no puede dar datos que no están en los documentos.
 - [ ] Opcional: verificar en Wikipedia los datos de 2026 más importantes, como los contratos y los récords.
 
 ## Situación de Git y GitHub

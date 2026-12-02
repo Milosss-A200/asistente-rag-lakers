@@ -126,6 +126,19 @@ Scores medidos con el corpus de los Lakers (mejor chunk), que justifican el umbr
 | ¿Quién ganó el Mundial de fútbol de 2022? | 0,575 | Se abstiene por score (filtro 1) |
 | ¿Cuál es la receta del mole poblano? | 0,517 | Se abstiene por score (filtro 1) |
 
+**Prompt editable.** En la barra lateral de Streamlit, la sección *Prompt del
+asistente* permite cambiar las instrucciones que recibe Gemini. Por defecto
+le indica que la **temporada actual es la 2026-27**, que diga de qué
+temporada es cada estadística y que avise cuando solo tiene datos de una
+temporada anterior, en lugar de presentarlos como actuales. Ese texto se
+**añade** a las reglas fijas (responder solo con los fragmentos, citar y
+abstenerse), que no se pueden quitar desde la interfaz. Por la API es el
+campo opcional `system_prompt` de `POST /query` (hasta 2.000 caracteres): si se
+omite se usa el de por defecto, y si va vacío solo se aplican las reglas
+fijas. `GET /prompt` devuelve las reglas fijas y el prompt por defecto. El
+prompt no inventa datos: si una estadística de 2026-27 no está en el corpus,
+el asistente lo dice.
+
 **Reindexar.** Volver a indexar un archivo reemplaza sus chunks anteriores, y
 `DELETE /sources/{source}` (botón *Borrar* en la interfaz) quita un documento
 sin reconstruir la colección.

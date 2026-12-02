@@ -68,6 +68,25 @@ with st.sidebar:
     if st.button("Borrar historial"):
         st.session_state.history = []
 
+    st.header("Prompt del asistente")
+    prompt_info, _ = api("GET", "/prompt") if not health_err else (None, None)
+    if prompt_info:
+        st.session_state.setdefault("system_prompt", prompt_info["default"])
+        if st.button("Restaurar prompt por defecto"):
+            st.session_state.system_prompt = prompt_info["default"]
+        st.text_area(
+            "Instrucciones extra para Gemini",
+            key="system_prompt",
+            height=220,
+            max_chars=prompt_info["max_chars"],
+            help="Se añaden a las reglas fijas; no pueden quitar las citas ni la abstención. "
+            "Déjalo vacío para usar solo las reglas fijas.",
+        )
+        with st.expander("Ver reglas fijas (no editables)"):
+            st.code(prompt_info["rules"], language=None)
+    else:
+        st.caption("No se pudo leer el prompt (¿API caída?).")
+
 
 st.title("🏀 Pregunta por los jugadores del equipo")
 tab_chat, tab_docs = st.tabs(["Preguntar", "Documentos"])
@@ -111,6 +130,8 @@ with tab_chat:
             body = {"question": question, "top_k": top_k}
             if source_filter != "Todos los documentos":
                 body["source"] = source_filter
+            if "system_prompt" in st.session_state:
+                body["system_prompt"] = st.session_state.system_prompt
             st.session_state.pending = body
             st.rerun()  # vuelve a dibujar la página con la caja bloqueada
 
