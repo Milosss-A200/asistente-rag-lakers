@@ -10,7 +10,7 @@
 | **Solape de 60 palabras (20 %)** | Evita que un dato quede cortado entre dos chunks |
 | **Nombre del jugador al inicio de cada chunk** | Sin él, un chunk de estadísticas no dice de quién es y no aparece al preguntar por ese jugador. Se añadió después de ver que pasaba |
 | **`gemini-embedding-001` con `task_type`** | Es el modelo que usan los notebooks del curso. `RETRIEVAL_DOCUMENT` y `RETRIEVAL_QUERY` lo ajustan a documentos y preguntas, siempre con el mismo modelo, como exige el enunciado |
-| **`gemini-3.6-flash`, temperatura 0,2** | El mismo modelo del curso. Una temperatura baja mantiene la respuesta pegada a los fragmentos |
+| **`gemini-4-hydrogen`, temperatura 0,2** | Al principio se usó `gemini-3.6-flash`, el modelo del curso; el 2 de diciembre de 2026 se cambió a Gemini 4 Hydrogen. Se cambia con `GEN_MODEL` en `.env` sin volver a indexar, porque solo redacta. Una temperatura baja mantiene la respuesta pegada a los fragmentos |
 | **Similitud coseno en Chroma** | Es la medida estándar para embeddings; el score de 0 a 1 es fácil de explicar |
 | **Top-k = 4** | El enunciado pide de 2 a 5. Con 4 caben varias secciones de una ficha sin meter ruido de otros jugadores |
 | **Umbral `MIN_SCORE` = 0,60** | Se midió con preguntas reales (tabla de abajo): las del tema dan 0,72 o más y las de otro tema 0,58 o menos |

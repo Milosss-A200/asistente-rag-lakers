@@ -17,7 +17,7 @@ Streamlit (8501) ──HTTP──▶ FastAPI (8000) ──▶ Google AI: embeddi
 |---|---|
 | **Streamlit** (`ui/streamlit_app.py`) | Subir documentos, preguntar, ver respuesta, citas y scores. Solo llama a la API. |
 | **FastAPI** (`app/main.py`) | `GET /health`, `POST /ingest`, `POST /query` (más `GET /sources` y `DELETE /sources/{source}`). |
-| **Google AI** (`app/embed.py`, `app/generate.py`) | `gemini-embedding-001` vectoriza chunks y preguntas (mismo modelo); `gemini-3.6-flash` redacta la respuesta. |
+| **Google AI** (`app/embed.py`, `app/generate.py`) | `gemini-embedding-001` vectoriza chunks y preguntas (mismo modelo); `gemini-4-hydrogen` redacta la respuesta. |
 | **ChromaDB** (`app/store.py`) | Guarda vectores, texto y metadatos (`source`, `title`, `chunk`, `page`) en disco y busca los top-k por similitud coseno. Los vectores se le pasan explícitamente; no usa su embedder por defecto. |
 
 ## Puesta en marcha (Windows / PowerShell)

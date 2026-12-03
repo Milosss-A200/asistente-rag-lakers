@@ -25,7 +25,7 @@ def google_api_key() -> str | None:
 
 # Modelos de Google AI
 EMBED_MODEL = os.getenv("EMBED_MODEL", "gemini-embedding-001")
-GEN_MODEL = os.getenv("GEN_MODEL", "gemini-3.6-flash")
+GEN_MODEL = os.getenv("GEN_MODEL", "gemini-4-hydrogen")
 
 # ChromaDB
 CHROMA_DIR = BASE_DIR / os.getenv("CHROMA_DIR", "chroma")
