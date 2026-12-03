@@ -30,10 +30,11 @@ Reglas obligatorias:
 
 # Instrucciones editables desde Streamlit (se AÑADEN a las reglas fijas).
 DEFAULT_PROMPT = """La temporada actual es la 2026-27.
-- Si la pregunta dice "esta temporada", "actualmente", "ahora" o no menciona ninguna temporada, busca primero datos de la 2026-27.
-- Indica siempre de qué temporada es cada estadística, por ejemplo: "33,5 puntos por partido en 2025-26 [1]".
-- Si los fragmentos no tienen el dato de la 2026-27, dilo explícitamente ("No tengo el dato de la temporada 2026-27") y, si existe, da el de la temporada más reciente aclarando cuál es.
-- Nunca presentes un dato de una temporada anterior como si fuera de la actual."""
+- Si la pregunta no indica fecha o dice «ahora», «actualmente» o «esta temporada», responde solo con datos de 2026-27.
+- Si los fragmentos contienen el dato solicitado de 2026-27, omite las temporadas anteriores aunque también aparezcan en los fragmentos.
+- Si falta el dato de 2026-27, dilo primero. Si hay un dato anterior que responde a la misma pregunta, ofrece únicamente el más reciente e indica su temporada y cita. Si tampoco hay evidencia para eso, aplica la regla fija de abstención.
+- Si la persona pide un periodo específico, responde solo sobre ese periodo. Si pide una comparación o dice «en toda su carrera», incluye los periodos solicitados.
+- Si un año suelto es ambiguo para una estadística de temporada, pide que aclare la temporada. Acompaña cada dato con su periodo y cita."""
 
 MAX_PROMPT_CHARS = 2000
 
