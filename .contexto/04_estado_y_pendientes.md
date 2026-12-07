@@ -16,13 +16,14 @@
 - [x] Revisión de seguridad: los archivos que se van a subir no contienen la clave. `.env`, `chroma/` y `venv/` están en `.gitignore`.
 - [x] Revisión contra los requisitos del enunciado: se cumplen los 20 requisitos técnicos y los 7 criterios de aceptación.
 
-## Falta para entregar
+## Entregables
 
-- [ ] **Capturas de pantalla**, con la API y Streamlit levantados:
-    1. Una respuesta en Streamlit con "Fragmentos recuperados" desplegado, para que se vean las citas y los scores.
-    2. La misma pregunta en http://localhost:8000/docs → `POST /query` → *Try it out*.
-    3. Una pregunta sin evidencia que se abstenga, por ejemplo la receta del mole o los puntos de Quentin Grimes.
-- [ ] **Exportar el reporte** a PDF o Word desde el documento de Claude. Ocupa poco más de una página; si piden una exacta, se recorta la tabla de resultados.
+- [x] **Capturas de pantalla** en `capturas/` (7 de diciembre de 2026, con `gemini-4-hydrogen`):
+    1. `01_streamlit_respuesta_con_citas.jpg`: Walker Kessler, con "Fragmentos recuperados" desplegado (citas y scores).
+    2. `02_api_docs_post_query.jpg`: la misma pregunta en http://localhost:8000/docs → `POST /query` → *Try it out*.
+    3. `03_streamlit_abstencion.jpg`: el mole (filtro 1, score) y Quentin Grimes (filtro 2, Gemini).
+- [x] **Reporte de una página** en `REPORTE.pdf`. El documento de Claude completo (con diagrama) ocupa 5 páginas en PDF, así que `REPORTE.pdf` es una versión compacta con el mismo contenido.
+- [x] Los fragmentos en Streamlit se muestran como texto plano (antes el `#` del documento se veía como un título gigante).
 - [x] **Subido a GitHub** (ver abajo).
 - [x] PDF del corpus en `pdf/` (uno por documento y uno combinado).
 - [x] La caja de preguntas se bloquea mientras la IA responde, para que no se pierdan preguntas.

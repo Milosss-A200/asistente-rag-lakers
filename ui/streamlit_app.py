@@ -4,6 +4,7 @@ Arranque (desde proyecto_final/rag-app):
     streamlit run ui/streamlit_app.py
 """
 
+import html
 import os
 
 import httpx
@@ -34,6 +35,15 @@ def api(method: str, path: str, **kwargs):
     return None, f"Error {r.status_code}: {detail}"
 
 
+def show_plain(text: str):
+    """Muestra el fragmento tal cual, sin interpretar su Markdown (títulos, citas, enlaces)."""
+    safe = html.escape(text).replace("\n", "<br>")
+    st.markdown(
+        f'<div style="font-size:0.85rem;opacity:0.75;line-height:1.45">{safe}</div>',
+        unsafe_allow_html=True,
+    )
+
+
 def show_citations(citations: list[dict]):
     if not citations:
         return
@@ -41,7 +51,7 @@ def show_citations(citations: list[dict]):
         for c in citations:
             origin = c["source"] + (f", pág. {c['page']}" if c.get("page") else "")
             st.markdown(f"**[{c['id']}] {origin}** · score `{c['score']:.3f}`")
-            st.caption(c["text"])
+            show_plain(c["text"])
 
 
 # ---------- Barra lateral ----------
