@@ -22,7 +22,7 @@
     1. `01_streamlit_respuesta_con_citas.jpg`: Walker Kessler, con "Fragmentos recuperados" desplegado (citas y scores).
     2. `02_api_docs_post_query.jpg`: la misma pregunta en http://localhost:8000/docs → `POST /query` → *Try it out*.
     3. `03_streamlit_abstencion.jpg`: el mole (filtro 1, score) y Quentin Grimes (filtro 2, Gemini).
-- [x] **Reporte de una página** en `REPORTE.pdf`. El documento de Claude completo (con diagrama) ocupa 5 páginas en PDF, así que `REPORTE.pdf` es una versión compacta con el mismo contenido.
+- [x] **Reporte** en `REPORTE.pdf`: la versión final del equipo (portada UADY, 4 páginas), que sustituyó el 7 de diciembre de 2026 al reporte compacto de una página.
 - [x] Los fragmentos en Streamlit se muestran como texto plano (antes el `#` del documento se veía como un título gigante).
 - [x] **Subido a GitHub** (ver abajo).
 - [x] PDF del corpus en `pdf/` (uno por documento y uno combinado).
