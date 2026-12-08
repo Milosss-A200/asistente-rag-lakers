@@ -20,6 +20,12 @@ Streamlit (8501) ──HTTP──▶ FastAPI (8000) ──▶ Google AI: embeddi
 | **Google AI** (`app/embed.py`, `app/generate.py`) | `gemini-embedding-001` vectoriza chunks y preguntas (mismo modelo); `gemini-4-hydrogen` redacta la respuesta. |
 | **ChromaDB** (`app/store.py`) | Guarda vectores, texto y metadatos (`source`, `title`, `chunk`, `page`) en disco y busca los top-k por similitud coseno. Los vectores se le pasan explícitamente; no usa su embedder por defecto. |
 
+## Video de prueba: cómo funciona la IA
+
+En este video se ve el asistente funcionando: se hacen preguntas, responde con citas a los documentos y se abstiene cuando la información no está en el corpus.
+
+▶️ **[Ver el video de prueba](https://alumnosuady-my.sharepoint.com/:v:/r/personal/a23216322_alumnos_uady_mx/_layouts/15/stream.aspx?id=%2Fpersonal%2Fa23216322_alumnos_uady_mx%2FDocuments%2FIA%2FMi%20peli%CC%81cula.mov&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&share=cQoqYb2sap3qQ5xaP-oiMC6XEgUDGJu4wyiUrBiB4n6v1-u9sw)** (OneDrive / Microsoft Stream de la UADY)
+
 ## Puesta en marcha (Windows / PowerShell)
 
 Requiere Python 3.10+ (probado con 3.14) y una clave gratuita de
