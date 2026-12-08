@@ -12,14 +12,23 @@ from fastapi.middleware.cors import CORSMiddleware
 from google.genai import errors as genai_errors
 from pydantic import BaseModel, Field
 
-from . import config, store
+from . import config, openrouter, store, team_facts
 from .chunk import chunk_document
 from .embed import MissingAPIKey, embed_documents, embed_query
-from .generate import ABSTAIN_LOW_SCORE, DEFAULT_PROMPT, MAX_PROMPT_CHARS, SYSTEM, answer
+from .generate import (
+    ABSTAIN_LOW_SCORE,
+    DEFAULT_PROMPT,
+    FULL_DEFAULT_PROMPT,
+    LocalGenerationError,
+    MAX_FULL_PROMPT_CHARS,
+    MAX_PROMPT_CHARS,
+    SYSTEM,
+    answer,
+)
 
 app = FastAPI(
-    title="RAG de jugadores",
-    description="Pregunta por los jugadores de un equipo. Las respuestas salen solo de los documentos indexados.",
+    title="Asistente de Los Angeles Lakers",
+    description="Pregunta por los Lakers, sus jugadores, su historia, sus resultados y sus movimientos de plantilla.",
     version="1.0.0",
 )
 app.add_middleware(
@@ -40,8 +49,17 @@ class QueryIn(BaseModel):
     system_prompt: str | None = Field(
         None,
         max_length=MAX_PROMPT_CHARS,
-        description="Opcional: instrucciones extra para Gemini. Se añaden a las reglas fijas "
+        description="Opcional: instrucciones extra para el modelo. Se añaden a las reglas fijas "
         "(citar y abstenerse), no las reemplazan. Vacío = sin extras; omitido = las de por defecto.",
+    )
+
+    full_system_prompt: str | None = Field(
+        None,
+        max_length=MAX_FULL_PROMPT_CHARS,
+        description="Prompt completo del modelo. Un campo vacío usa el prompt completo por defecto.",
+    )
+    local_model: str | None = Field(
+        None, max_length=100, description="Modelo local de redacción anunciado en /health."
     )
 
 
@@ -59,6 +77,7 @@ class QueryOut(BaseModel):
     answer: str
     abstained: bool
     citations: list[Citation]
+    local_model: str | None = None
     min_score: float
 
 
@@ -72,7 +91,11 @@ class IngestOut(BaseModel):
 # ---------- Errores comunes ----------
 
 
-def _google_error(exc: Exception) -> HTTPException:
+def _provider_error(exc: Exception) -> HTTPException:
+    if isinstance(exc, openrouter.OpenRouterError):
+        return HTTPException(exc.status_code, str(exc))
+    if isinstance(exc, LocalGenerationError):
+        return HTTPException(503, str(exc))
     if isinstance(exc, MissingAPIKey):
         return HTTPException(503, str(exc))
     if isinstance(exc, genai_errors.APIError):
@@ -101,8 +124,13 @@ def health():
         "chroma": chroma_ok,
         "chunks": chunks,
         "api_key": config.google_api_key() is not None,
-        "embed_model": config.EMBED_MODEL,
-        "gen_model": config.GEN_MODEL,
+        "openrouter_api_key": config.openrouter_api_key() is not None,
+        "embed_provider": config.EMBED_PROVIDER,
+        "gen_provider": config.GEN_PROVIDER,
+        "embed_model": config.ACTIVE_EMBED_MODEL,
+        "gen_model": config.ACTIVE_GEN_MODEL,
+        "local_models": list(config.LOCAL_MODEL_DIRECTORIES) if config.GEN_PROVIDER == "local" else [],
+        "gen_fallback": config.OPENROUTER_FALLBACK_MODEL if config.GEN_PROVIDER == "openrouter" else "",
     }
 
 
@@ -153,7 +181,7 @@ async def ingest(
     try:
         vectors = embed_documents([c.text for c in all_chunks])
     except Exception as exc:  # noqa: BLE001
-        raise _google_error(exc) from exc
+        raise _provider_error(exc) from exc
 
     store.add_chunks(all_chunks, vectors)
     return IngestOut(documents=indexed_docs, chunks=len(all_chunks), total_chunks=store.count(), skipped=skipped)
@@ -164,14 +192,30 @@ def query(body: QueryIn):
     question = body.question.strip()
     if not question:
         raise HTTPException(400, "La pregunta está vacía.")
+    model_path = None
+    if body.local_model is not None:
+        if config.GEN_PROVIDER != "local" or body.local_model not in config.LOCAL_MODEL_DIRECTORIES:
+            raise HTTPException(400, "Ese modelo local no está disponible.")
+        model_path = config.LOCAL_MODEL_DIRECTORIES[body.local_model]
     if store.count() == 0:
         raise HTTPException(409, "El índice está vacío. Primero indexa documentos con /ingest.")
 
     top_k = body.top_k or config.TOP_K
+    fact = team_facts.resolve(question, body.source)
     try:
-        hits = store.query(embed_query(question), top_k, body.source)
+        vector = embed_query(question)
+        if fact:
+            document, label = fact
+            for hit in store.query(vector, 10, document):
+                evidence = team_facts.excerpt(hit.text, label)
+                if evidence:
+                    citation = Citation(id=1, chunk_id=hit.id, source=hit.source, title=hit.title,
+                                        text=hit.text, score=hit.score, page=hit.page)
+                    return QueryOut(answer=f"{evidence} [1]", abstained=False,
+                                    citations=[citation], min_score=config.MIN_SCORE)
+        hits = store.query(vector, top_k, body.source)
     except Exception as exc:  # noqa: BLE001
-        raise _google_error(exc) from exc
+        raise _provider_error(exc) from exc
 
     citations = [
         Citation(id=n, chunk_id=h.id, source=h.source, title=h.title, text=h.text, score=h.score, page=h.page)
@@ -182,18 +226,30 @@ def query(body: QueryIn):
     if not hits or hits[0].score < config.MIN_SCORE:
         return QueryOut(answer=ABSTAIN_LOW_SCORE, abstained=True, citations=citations, min_score=config.MIN_SCORE)
 
-    # Abstención 2: Gemini indica que los fragmentos no contienen la respuesta.
+    # Abstención 2: el modelo indica que los fragmentos no contienen la respuesta.
     try:
-        text, abstained = answer(question, hits, body.system_prompt)
+        text, abstained = answer(
+            question, hits, body.system_prompt,
+            full_system_prompt=body.full_system_prompt, local_model_path=model_path,
+        )
     except Exception as exc:  # noqa: BLE001
-        raise _google_error(exc) from exc
-    return QueryOut(answer=text, abstained=abstained, citations=citations, min_score=config.MIN_SCORE)
+        raise _provider_error(exc) from exc
+    return QueryOut(
+        answer=text, abstained=abstained, citations=citations, min_score=config.MIN_SCORE,
+        local_model=(body.local_model or config.LOCAL_GEN_MODEL) if config.GEN_PROVIDER == "local" else None,
+    )
 
 
 @app.get("/prompt")
 def get_prompt():
-    """Reglas fijas del asistente y el prompt editable por defecto."""
-    return {"rules": SYSTEM, "default": DEFAULT_PROMPT, "max_chars": MAX_PROMPT_CHARS}
+    """Prompt completo y valores para clientes de instrucciones adicionales."""
+    return {
+        "rules": SYSTEM,
+        "default": DEFAULT_PROMPT,
+        "max_chars": MAX_PROMPT_CHARS,
+        "full_default": FULL_DEFAULT_PROMPT,
+        "full_max_chars": MAX_FULL_PROMPT_CHARS,
+    }
 
 
 @app.get("/sources")

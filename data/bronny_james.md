@@ -1,5 +1,19 @@
 # Bronny James
 
+## Temporada regular 2026-27 con los Lakers
+
+Bronny James figura con el dorsal 9 en Los Angeles Lakers. Posición de referencia: Base o escolta (G). Última universidad o club formativo que registra NBA.com: Southern California (USC). Plantilla consultada el 7 de diciembre de 2026.
+
+Bronny James promedió 1,1 puntos, 0,0 rebotes y 0,0 asistencias por partido en la temporada regular 2026-27 con los Lakers, con corte al 6 de diciembre de 2026. Jugó 7 partidos, 0 como titular, y promedió 2,7 minutos, 0,0 robos y 0,1 tapones por encuentro.
+
+Convirtió el 50,0 % de sus tiros de campo. En triples registró 0,0 % de acierto y 0,3 intentos por partido. El promedio abarca solo 7 partidos.
+
+- [NBA.com, ficha oficial](https://www.nba.com/player/1642355/bronny-james)
+- [ESPN, temporada regular de los Lakers](https://www.espn.com/nba/team/stats/_/name/lal)
+- [StatVault, contraste de partidos y promedios](https://statvault.org/teams/nba/lal/2027)
+
+## Antecedentes de la ficha original
+
 > Ficha de jugador de Los Angeles Lakers. Resumen propio a partir de Wikipedia
 > (https://es.wikipedia.org/wiki/Bronny_James y https://en.wikipedia.org/wiki/Bronny_James),
 > contenido bajo licencia CC BY-SA 4.0. Datos consultados en noviembre de 2026.
@@ -31,7 +45,7 @@ En su último año de instituto promedió 14,2 puntos y 5,5 rebotes, y su equipo
 
 - **Draft:** los Lakers lo eligieron en la segunda ronda, puesto 55, el 27 de junio de 2024. Así, padre e hijo coincidieron en la NBA al mismo tiempo, algo nunca visto.
 - **Debut:** el 22 de octubre de 2024 ante los Minnesota Timberwolves, con 3 minutos de juego. Él y su padre fueron la primera pareja padre-hijo en jugar juntos un partido de la NBA.
-- **G League:** los Lakers lo enviaron varias veces a su equipo filial, los South Bay Lakers, hoy llamados Coachella Valley Lakers. Debutó allí el 9 de noviembre de 2024.
+- **G League:** los Lakers lo enviaron varias veces a su equipo filial, los South Bay Lakers, denominados Coachella Valley Lakers en las notas del equipo de 2026. Debutó allí el 9 de noviembre de 2024.
 - **2024-25:** 27 partidos con el primer equipo (uno como titular) y dos breves apariciones en los playoffs.
 - **2025-26:** 42 partidos. El 18 de abril de 2026, en la primera ronda de los playoffs ante los Houston Rockets, él y su padre fueron la primera pareja padre-hijo en jugar juntos un partido de playoffs.
 - **2026-27:** jugó en 5 de los primeros 9 partidos, con 2,4 minutos y 0,8 puntos de promedio. El 5 de noviembre de 2026 fue enviado a los Coachella Valley Lakers y dos días después volvió al primer equipo, tras anotar 22 puntos en el estreno del filial.

@@ -1,5 +1,19 @@
 # Austin Reaves
 
+## Temporada regular 2026-27 con los Lakers
+
+Austin Reaves figura con el dorsal 15 en Los Angeles Lakers. Posición de referencia: Base o escolta (G). Última universidad o club formativo que registra NBA.com: Oklahoma. Plantilla consultada el 7 de diciembre de 2026.
+
+Austin Reaves promedió 23,9 puntos, 3,8 rebotes y 4,5 asistencias por partido en la temporada regular 2026-27 con los Lakers, con corte al 6 de diciembre de 2026. Jugó 17 partidos, 17 como titular, y promedió 36,1 minutos, 1,0 robos y 0,2 tapones por encuentro.
+
+Convirtió el 48,4 % de sus tiros de campo. En triples registró 38,9 % de acierto y 6,4 intentos por partido.
+
+- [NBA.com, ficha oficial](https://www.nba.com/player/1630559/austin-reaves)
+- [ESPN, temporada regular de los Lakers](https://www.espn.com/nba/team/stats/_/name/lal)
+- [StatVault, contraste de partidos y promedios](https://statvault.org/teams/nba/lal/2027)
+
+## Antecedentes de la ficha original
+
 > Ficha de jugador de Los Angeles Lakers. Resumen propio a partir de Wikipedia
 > (https://es.wikipedia.org/wiki/Austin_Reaves y https://en.wikipedia.org/wiki/Austin_Reaves),
 > contenido bajo licencia CC BY-SA 4.0. Datos consultados en noviembre de 2026.

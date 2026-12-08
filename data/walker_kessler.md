@@ -1,5 +1,19 @@
 # Walker Kessler
 
+## Temporada regular 2026-27 con los Lakers
+
+Walker Kessler figura con el dorsal 14 en Los Angeles Lakers. Posición de referencia: Pívot (C). Última universidad o club formativo que registra NBA.com: Auburn. Plantilla consultada el 7 de diciembre de 2026.
+
+Walker Kessler promedió 13,0 puntos, 11,1 rebotes y 1,9 asistencias por partido en la temporada regular 2026-27 con los Lakers, con corte al 6 de diciembre de 2026. Jugó 22 partidos, 22 como titular, y promedió 31,6 minutos, 1,0 robos y 2,0 tapones por encuentro.
+
+Convirtió el 65,2 % de sus tiros de campo. En triples registró 50,0 % de acierto y 0,1 intentos por partido.
+
+- [NBA.com, ficha oficial](https://www.nba.com/player/1631117/walker-kessler)
+- [ESPN, temporada regular de los Lakers](https://www.espn.com/nba/team/stats/_/name/lal)
+- [StatVault, contraste de partidos y promedios](https://statvault.org/teams/nba/lal/2027)
+
+## Antecedentes de la ficha original
+
 > Ficha de jugador de Los Angeles Lakers. Resumen propio a partir de Wikipedia
 > (https://es.wikipedia.org/wiki/Walker_Kessler y https://en.wikipedia.org/wiki/Walker_Kessler),
 > contenido bajo licencia CC BY-SA 4.0. Datos consultados en noviembre de 2026.

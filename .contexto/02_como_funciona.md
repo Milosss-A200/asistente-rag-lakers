@@ -6,7 +6,7 @@
 Usuario ──▶ Streamlit :8501 ──HTTP──▶ FastAPI :8000
                                         ├──▶ Google AI: gemini-embedding-001 (texto → vector)
                                         ├──▶ ChromaDB: carpeta chroma/ (guarda y busca vectores)
-                                        └──▶ Google AI: gemini-4-hydrogen (redacta la respuesta)
+                                        └──▶ Google AI: gemini-3.6-flash (redacta la respuesta)
 ```
 
 Streamlit **nunca** habla directamente con Chroma ni con Google AI. Todo pasa
@@ -84,7 +84,7 @@ La documentación interactiva está en http://localhost:8000/docs.
 |---|---|---|
 | `GOOGLE_API_KEY` | (vacía) | Clave de Google AI Studio. También acepta `GEMINI_API_KEY` |
 | `EMBED_MODEL` | `gemini-embedding-001` | Modelo de embeddings |
-| `GEN_MODEL` | `gemini-4-hydrogen` | Modelo que redacta la respuesta |
+| `GEN_MODEL` | `gemini-3.6-flash` | Modelo que redacta la respuesta |
 | `CHUNK_SIZE` / `CHUNK_OVERLAP` | 300 / 60 | Tamaño y solape de los chunks, en palabras |
 | `TOP_K` | 4 | Chunks que se recuperan por pregunta |
 | `MIN_SCORE` | 0,60 | Umbral del filtro 1 de abstención |

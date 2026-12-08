@@ -1,5 +1,19 @@
 # Luka Dončić
 
+## Temporada regular 2026-27 con los Lakers
+
+Luka Dončić figura con el dorsal 77 en Los Angeles Lakers. Posición de referencia: Alero, base o escolta (F-G). Última universidad o club formativo que registra NBA.com: Real Madrid. Plantilla consultada el 7 de diciembre de 2026.
+
+Luka Dončić promedió 35,9 puntos, 6,8 rebotes y 7,9 asistencias por partido en la temporada regular 2026-27 con los Lakers, con corte al 6 de diciembre de 2026. Jugó 21 partidos, 21 como titular, y promedió 36,5 minutos, 1,9 robos y 0,6 tapones por encuentro.
+
+Convirtió el 45,4 % de sus tiros de campo. En triples registró 35,2 % de acierto y 13,0 intentos por partido.
+
+- [NBA.com, ficha oficial](https://www.nba.com/player/1629029/luka-doncic)
+- [ESPN, temporada regular de los Lakers](https://www.espn.com/nba/team/stats/_/name/lal)
+- [StatVault, contraste de partidos y promedios](https://statvault.org/teams/nba/lal/2027)
+
+## Antecedentes de la ficha original
+
 > Ficha de jugador de Los Angeles Lakers. Resumen propio a partir de Wikipedia
 > (https://es.wikipedia.org/wiki/Luka_Dončić y https://en.wikipedia.org/wiki/Luka_Dončić),
 > contenido bajo licencia CC BY-SA 4.0. Datos consultados en noviembre de 2026.

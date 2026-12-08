@@ -1,5 +1,19 @@
 # Jarred Vanderbilt
 
+## Temporada regular 2026-27 con los Lakers
+
+Jarred Vanderbilt figura con el dorsal 2 en Los Angeles Lakers. Posición de referencia: Alero o ala-pívot (F). Última universidad o club formativo que registra NBA.com: Kentucky. Plantilla consultada el 7 de diciembre de 2026.
+
+Jarred Vanderbilt promedió 1,5 puntos, 3,3 rebotes y 0,9 asistencias por partido en la temporada regular 2026-27 con los Lakers, con corte al 6 de diciembre de 2026. Jugó 18 partidos, 0 como titular, y promedió 10,9 minutos, 0,5 robos y 0,3 tapones por encuentro.
+
+Convirtió el 76,5 % de sus tiros de campo.
+
+- [NBA.com, ficha oficial](https://www.nba.com/player/1629020/jarred-vanderbilt)
+- [ESPN, temporada regular de los Lakers](https://www.espn.com/nba/team/stats/_/name/lal)
+- [StatVault, contraste de partidos y promedios](https://statvault.org/teams/nba/lal/2027)
+
+## Antecedentes de la ficha original
+
 > Ficha de jugador de Los Angeles Lakers. Resumen propio a partir de Wikipedia
 > (https://es.wikipedia.org/wiki/Jarred_Vanderbilt y https://en.wikipedia.org/wiki/Jarred_Vanderbilt),
 > contenido bajo licencia CC BY-SA 4.0. Datos consultados en noviembre de 2026.

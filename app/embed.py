@@ -1,11 +1,11 @@
-"""Cliente de embeddings de Google AI (mismo modelo para documentos y preguntas)."""
+"""Embeddings de documentos y preguntas con el mismo modelo."""
 
 import time
 
 from google import genai
 from google.genai import errors, types
 
-from . import config
+from . import config, local_embed, openrouter
 
 
 class MissingAPIKey(RuntimeError):
@@ -27,6 +27,22 @@ def client() -> genai.Client:
 
 
 def _embed_batch(texts: list[str], task_type: str) -> list[list[float]]:
+    if config.EMBED_PROVIDER == "local":
+        prefix = "query" if task_type == "RETRIEVAL_QUERY" else "passage"
+        return local_embed.embed(texts, prefix)
+    if config.EMBED_PROVIDER == "openrouter":
+        response = openrouter.request(
+            "embeddings",
+            {"model": config.OPENROUTER_EMBED_MODEL, "input": texts},
+        )
+        try:
+            data = sorted(response["data"], key=lambda item: item["index"])
+            if [item["index"] for item in data] != list(range(len(texts))):
+                raise ValueError("Faltan vectores en la respuesta")
+            return [item["embedding"] for item in data]
+        except (KeyError, TypeError, ValueError) as exc:
+            raise openrouter.OpenRouterError("OpenRouter devolvió embeddings incompletos.") from exc
+
     for attempt in range(5):
         try:
             response = client().models.embed_content(

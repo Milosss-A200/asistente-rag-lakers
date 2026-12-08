@@ -3,8 +3,8 @@
 ## Qué es
 
 Un **sistema RAG** (generación aumentada por recuperación) que responde
-preguntas sobre los **jugadores de Los Angeles Lakers en la temporada
-2026-27**. Responde solo con la información de sus propios documentos, cita
+preguntas sobre **Los Angeles Lakers y sus jugadores**. Incluye la temporada
+2026-27, la historia de la franquicia y los movimientos de plantilla. Responde solo con la información de sus propios documentos, cita
 de dónde sale cada dato con `[1]`, `[2]`… y, si el dato no está en los
 documentos, lo dice en lugar de inventarlo.
 
@@ -46,31 +46,16 @@ premios.
 
 ## De dónde sale la información
 
-Todo el corpus viene de **Wikipedia**, en español y en inglés, consultada en
-noviembre de 2026. Son 7 archivos Markdown en `data/`, con unas 5.400
-palabras en total:
+La actualización de diciembre de 2026 contiene 24 archivos Markdown en
+`data/`, incluidos documentos sobre resultados, desempeño, historia,
+movimientos y líderes estadísticos del equipo. La [plantilla oficial de NBA.com](https://www.nba.com/team/1610612747/lakers/roster)
+consultada el 7 de diciembre fija la lista de 18 jugadores y cada uno tiene
+una ficha. Las estadísticas de temporada regular 2026-27 por jugador son
+de [ESPN](https://www.espn.com/nba/team/stats/_/name/lal) y tienen corte al
+6 de diciembre. Los datos de trayectoria remiten a perfiles NBA y a las
+universidades donde jugó cada persona. Los antecedentes de las seis fichas
+originales conservan sus referencias a Wikipedia (CC BY-SA 4.0).
 
-| Archivo | Fuente principal |
-|---|---|
-| `plantilla_lakers_2026-27.md` | https://es.wikipedia.org/wiki/Los_Angeles_Lakers |
-| `luka_doncic.md` | https://es.wikipedia.org/wiki/Luka_Dončić |
-| `austin_reaves.md` | https://es.wikipedia.org/wiki/Austin_Reaves |
-| `bronny_james.md` | https://es.wikipedia.org/wiki/Bronny_James |
-| `walker_kessler.md` | https://es.wikipedia.org/wiki/Walker_Kessler |
-| `collin_sexton.md` | https://es.wikipedia.org/wiki/Collin_Sexton |
-| `jarred_vanderbilt.md` | https://es.wikipedia.org/wiki/Jarred_Vanderbilt |
-
-- Los textos son **resúmenes propios**, no copias literales. Cada ficha sigue
-  las mismas secciones: datos personales, formación, carrera, estadísticas,
-  premios y curiosidades.
-- La versión inglesa de cada artículo (`en.wikipedia.org`) se usó para
-  completar lo más reciente, como los fichajes de julio de 2026 y el inicio
-  de la temporada 2026-27.
-- Wikipedia usa la licencia **CC BY-SA 4.0**, que permite reutilizar citando
-  la fuente. Cada archivo lleva la cita al inicio.
-- **La app no consulta internet al responder.** Solo usa estos archivos, ya
-  convertidos en vectores. Si algo cambia en la realidad, hay que actualizar
-  el archivo y volver a indexarlo.
-- Algunos datos de 2026 salieron de resúmenes automáticos de las páginas y no
-  del texto literal. Conviene verificarlos en Wikipedia antes de citarlos
-  como definitivos.
+Al contestar, el RAG recupera fragmentos del corpus local. Para actualizar
+las cifras de temporada, modifica los documentos con el nuevo corte y
+vuelve a indexar la carpeta.

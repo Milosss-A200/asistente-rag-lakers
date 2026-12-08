@@ -1,0 +1,120 @@
+.stApp {
+    --chat-surface: #171522;
+    --chat-panel: #211d2d;
+    --chat-line: #3d3453;
+    --chat-accent: #c8adff;
+    background: var(--chat-surface);
+    color-scheme: dark;
+}
+.stApp, .stApp :is(p, h1, h2, h3, button, textarea, input, label) {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.st-key-lakers_shell { max-width: 790px; margin: 0 auto; }
+.st-key-lakers_shell [role="tablist"] { margin-bottom: .75rem; }
+.st-key-lakers_shell [aria-selected="true"] { color: var(--chat-accent); }
+.st-key-lakers_shell div[data-baseweb="tab-highlight"] { background-color: var(--chat-accent); }
+.st-key-lakers_welcome { margin: clamp(1.5rem, 8vh, 5rem) auto 1.75rem; text-align: center; }
+.st-key-lakers_welcome h1 { font-size: clamp(1.75rem, 3.5vw, 2.65rem); letter-spacing: -.045em; line-height: 1.15; }
+.st-key-lakers_welcome a { display: none; }
+.st-key-lakers_suggestions { max-width: 620px; margin: 0 auto 1.25rem; }
+.st-key-lakers_suggestions button {
+    min-height: 3.35rem;
+    border: 1px solid var(--chat-line);
+    background: var(--chat-panel);
+    color: #f1ebfb;
+    border-radius: .9rem;
+    justify-content: flex-start;
+    padding: .65rem .85rem;
+    text-align: left;
+}
+.st-key-lakers_suggestions button:hover { border-color: var(--chat-accent); background: #2a233b; color: white; }
+.st-key-lakers_shell button:focus-visible, [data-testid="stChatInput"]:focus-within {
+    outline: 2px solid var(--chat-accent);
+    outline-offset: 2px;
+}
+[data-testid="stChatInput"] { border-radius: 1.15rem; }
+[data-testid="stChatInput"] textarea { font-size: 1rem; }
+[data-testid="stChatMessage"] { padding: .9rem 1rem; border-radius: 1rem; }
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] p { line-height: 1.65; }
+[data-testid="stAppDeployButton"] { display: none; }
+@media (max-width: 640px) {
+    .st-key-lakers_welcome { margin-top: 1.25rem; }
+    .st-key-lakers_suggestions [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+    .st-key-lakers_suggestions [data-testid="stColumn"] { flex: 1 1 100%; min-width: 0; }
+}
+
+.st-key-lakers_welcome h1 { text-align: center; }
+.st-key-lakers_suggestions button :is(div, p) {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    text-align: left;
+}
+[data-testid="stHeader"] { background: var(--chat-surface); }
+[data-testid="stSidebar"] { background: #1c1927; }
+[data-testid="stChatInput"] > div {
+    background: var(--chat-panel);
+    border-color: var(--chat-line);
+    border-radius: 1.15rem;
+}
+
+.stApp {
+    --chat-gold: #ffcd72;
+    --chat-orange: #ffad83;
+}
+.st-key-lakers_welcome {
+    background: radial-gradient(ellipse at 50% 15%, #4f325b80, transparent 72%);
+    border-radius: 2rem;
+    margin-top: clamp(1rem, 5vh, 3rem);
+}
+.lakers-basketballs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .7rem;
+    padding: .4rem 0 .3rem;
+}
+.lakers-basketballs span {
+    display: grid;
+    place-items: center;
+    width: 2.45rem;
+    height: 2.45rem;
+    border-radius: 50%;
+    background: #3c2854;
+    border: 1px solid #7655a0;
+    font-size: 1.25rem;
+    transform: translateY(.27rem) rotate(-17deg);
+}
+.lakers-basketballs span:nth-child(2) {
+    width: 3.7rem;
+    height: 3.7rem;
+    background: #513721;
+    border-color: #c58343;
+    box-shadow: 0 0 1.4rem #f4a34a24;
+    font-size: 2rem;
+    transform: none;
+}
+.lakers-basketballs span:nth-child(3) {
+    background: #492b33;
+    border-color: #925746;
+    transform: translateY(.27rem) rotate(17deg);
+}
+.st-key-lakers_suggestions button::before {
+    content: "🏀";
+    flex: 0 0 auto;
+    font-size: .9rem;
+    margin-inline-end: .25rem;
+}
+.st-key-lakers_suggestions [data-testid="stColumn"]:nth-child(1) button {
+    background: #292037;
+    border-color: #584174;
+}
+.st-key-lakers_suggestions [data-testid="stColumn"]:nth-child(2) button {
+    background: #30242c;
+    border-color: #68463e;
+}
+.st-key-lakers_suggestions [data-testid="stColumn"] button:hover {
+    border-color: var(--chat-gold);
+}
+.st-key-lakers_shell [aria-selected="true"] { color: var(--chat-gold); }
+[data-testid="stChatInput"]:focus-within { outline-color: var(--chat-orange); }

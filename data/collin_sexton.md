@@ -1,5 +1,19 @@
 # Collin Sexton
 
+## Temporada regular 2026-27 con los Lakers
+
+Collin Sexton figura con el dorsal 10 en Los Angeles Lakers. Posición de referencia: Base o escolta (G). Última universidad o club formativo que registra NBA.com: Alabama. Plantilla consultada el 7 de diciembre de 2026.
+
+Collin Sexton promedió 10,0 puntos, 1,9 rebotes y 2,2 asistencias por partido en la temporada regular 2026-27 con los Lakers, con corte al 6 de diciembre de 2026. Jugó 22 partidos, 0 como titular, y promedió 17,5 minutos, 0,6 robos y 0,3 tapones por encuentro.
+
+Convirtió el 44,1 % de sus tiros de campo. En triples registró 26,8 % de acierto y 3,2 intentos por partido.
+
+- [NBA.com, ficha oficial](https://www.nba.com/player/1629012/collin-sexton)
+- [ESPN, temporada regular de los Lakers](https://www.espn.com/nba/team/stats/_/name/lal)
+- [StatVault, contraste de partidos y promedios](https://statvault.org/teams/nba/lal/2027)
+
+## Antecedentes de la ficha original
+
 > Ficha de jugador de Los Angeles Lakers. Resumen propio a partir de Wikipedia
 > (https://es.wikipedia.org/wiki/Collin_Sexton y https://en.wikipedia.org/wiki/Collin_Sexton),
 > contenido bajo licencia CC BY-SA 4.0. Datos consultados en noviembre de 2026.

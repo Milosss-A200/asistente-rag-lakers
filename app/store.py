@@ -1,6 +1,6 @@
 """Índice vectorial persistente con ChromaDB.
 
-Los vectores siempre se calculan con Google AI y se pasan explícitamente
+Los vectores se calculan en el backend y se pasan explícitamente
 (`embeddings=` / `query_embeddings=`); no se usa el embedder por defecto de Chroma.
 """
 
